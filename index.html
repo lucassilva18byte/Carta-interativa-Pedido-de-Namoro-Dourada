@@ -1,65 +1,123 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Carta Dourada ✨</title>
-<style>
-body {
-  margin: 0;
-  background: #0d0d0d;
-  font-family: 'Georgia', serif;
-  color: #f5e6c8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  text-align: center;
-}
+  <meta charset="UTF-8">
+  <title>Uma Carta Para Você ✨</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f8f4e3, #f1e6c8, #e8d9a8);
+      font-family: 'Georgia', serif;
+      color: #4a3f2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
 
-.card {
-  background: rgba(20,20,20,0.95);
-  padding: 50px;
-  border-radius: 20px;
-  max-width: 650px;
-  border: 1px solid #d4af37;
-  box-shadow: 0 0 40px rgba(212,175,55,0.4);
-  position: relative;
-}
+    .card {
+      background: #ffffff;
+      padding: 50px;
+      border-radius: 20px;
+      max-width: 650px;
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+      position: relative;
+    }
 
-h1 { color: #d4af37; }
-h2 { color: #e6c200; }
+    h1 {
+      color: #b68d2c;
+      margin-bottom: 30px;
+    }
 
-.frase {
-  display: none;
-  font-size: 1.2rem;
-  margin: 15px 0;
-  animation: fadeIn 1s ease-in-out;
-}
+    h2 {
+      color: #a67c00;
+    }
 
-button {
-  margin-top: 25px;
-  padding: 10px 25px;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  background: #b8860b;
-  color: white;
-  transition: 0.3s;
-  position: relative;
-}
+    .frase {
+      display: none;
+      font-size: 1.2rem;
+      margin: 15px 0;
+      animation: fadeIn 1s ease-in-out;
+    }
 
-button:hover {
-  background: #d4af37;
-  transform: scale(1.05);
-}
+    button {
+      margin-top: 25px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(45deg, #d4af37, #b68d2c);
+      color: white;
+      transition: 0.3s;
+      position: relative;
+    }
 
-.hidden { display: none; }
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-</style>
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
+  <div class="card">
+    <h1>Para o Amor da Minha Vida ✨</h1>
+
+    <p class="frase">Desde o dia em que você entrou na minha vida, tudo mudou.</p>
+    <p class="frase">Os meus dias ficaram mais leves.</p>
+    <p class="frase">Meu coração encontrou paz.</p>
+    <p class="frase">E eu descobri que o amor pode ser simples e eterno.</p>
+    <p class="frase">Por isso hoje eu preciso te perguntar algo…</p>
+
+    <button onclick="mostrarFrase()">Clique para continuar ✨</button>
+
+    <div id="pedido" class="hidden">
+      <h2>Você aceita continuar essa história comigo? 💍</h2>
+      <button onclick="aceitou()">✨ Sim</button>
+      <button onmouseover="fugir(this)">😅 Não</button>
+    </div>
+
+    <div id="final" class="hidden">
+      <h2>Você fez do meu mundo um lugar melhor ✨</h2>
+      <p>Prometo cuidar do nosso amor todos os dias.</p>
+    </div>
+  </div>
+
+  <script>
+    let index = 0;
+    const frases = document.querySelectorAll(".frase");
+    const botao = document.querySelector("button");
+
+    function mostrarFrase() {
+      if (index < frases.length) {
+        frases[index].style.display = "block";
+        index++;
+      } else {
+        botao.style.display = "none";
+        document.getElementById("pedido").classList.remove("hidden");
+      }
+    }
+
+    function fugir(btn) {
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * 200 + "px";
+      btn.style.left = Math.random() * 200 + "px";
+    }
+
+    function aceitou() {
+      document.getElementById("pedido").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
